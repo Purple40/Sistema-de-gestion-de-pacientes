@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Paciente - SUAD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Centro Médico SUAD</h1>
+        <p class="subtitle">Agregar Nuevo Paciente</p>
+
+        <!-- Navegación -->
+        <div class="patients-nav">
+            <a href="/" class="nav-button">Inicio</a>
+            <a href="/patients" class="nav-button">Ver Pacientes</a>
+        </div>
+
+        <!-- Formulario de agregar paciente -->
+        <div class="add-patient-form-container">
+            <form method="POST" class="add-patient-form">
+                <!-- Información Personal -->
+                <div class="form-section">
+                    <h3 class="section-title">Información Personal</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nombre" class="form-label">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Ej: Juan Carlos" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellido" class="form-label">Apellidos *</label>
+                            <input type="text" id="apellido" name="apellido" class="form-input" placeholder="Ej: García López" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rut" class="form-label">RUT</label>
+                            <input type="text" id="rut" name="rut" class="form-input" placeholder="12.345.678-9">
+                        </div>
+                        <div class="form-group">
+                            <label for="date" class="form-label">Fecha de Nacimiento</label>
+                            <input type="date" id="date" name="date" class="form-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Previsión -->
+                <div class="form-section">
+                    <h3 class="section-title">Previsión de Salud</h3>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="fonasa" name="prevision" value="Fonasa">
+                            <label for="fonasa" class="radio-label">Fonasa</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="isapre" name="prevision" value="Isapre">
+                            <label for="isapre" class="radio-label">Isapre</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="particular" name="prevision" value="Particular">
+                            <label for="particular" class="radio-label">Particular</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="otros" name="prevision" value="Otros">
+                            <label for="otros" class="radio-label">Otros</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información de Contacto -->
+                <div class="form-section">
+                    <h3 class="section-title">Información de Contacto</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="text" id="telefono" name="telefono" class="form-input" placeholder="+56 9 1234 5678">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="paciente@email.com">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="direccion" class="form-label">Dirección</label>
+                            <input type="text" id="direccion" name="direccion" class="form-input" placeholder="Calle, número, comuna, ciudad">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notas Iniciales -->
+                <div class="form-section">
+                    <h3 class="section-title">Notas Iniciales</h3>
+                    <div class="form-group">
+                        <label for="notas" class="form-label">Observaciones o notas médicas iniciales</label>
+                        <textarea id="notas" name="notas" class="form-textarea" rows="4" placeholder="Ingrese cualquier información relevante sobre el paciente..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-button">Agregar Paciente</button>
+                    <a href="/" class="cancel-button">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>

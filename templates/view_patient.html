@@ -1,0 +1,77 @@
+<div class="patient-detail-content">
+    <div class="patient-header">
+        <h2>{{ paciente.nombre }} {{ paciente.apellido }}</h2>
+        <div class="patient-rut-detail">RUT: {{ format_rut(paciente.rut) }}</div>
+    </div>
+
+    <div class="patient-info-grid">
+        <div class="info-section">
+            <h3>Información Personal</h3>
+            <div class="info-item">
+                <span class="info-label">Fecha de Nacimiento:</span>
+                <span class="info-value">{{ paciente.fecha_nacimiento or 'No especificada' }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Edad:</span>
+                <span class="info-value">{{ paciente.fecha_nacimiento | calculate_age }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Previsión:</span>
+                <span class="info-value">{{ paciente.prevision or 'No especificada' }}</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>Información de Contacto</h3>
+            <div class="info-item">
+                <span class="info-label">Teléfono:</span>
+                <span class="info-value">{{ paciente.telefono or 'No especificado' }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Email:</span>
+                <span class="info-value">{{ paciente.email or 'No especificado' }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Dirección:</span>
+                <span class="info-value">{{ paciente.direccion or 'No especificada' }}</span>
+            </div>
+        </div>
+    </div>
+
+    {% if paciente.notas %}
+    <div class="notes-section">
+        <h3>Notas Médicas</h3>
+        <div class="notes-cards-container">
+            {% set notes_list = paciente.notas.split('\n') %}
+            {% for note in notes_list %}
+                {% if note.strip() %}
+                    {% if note.startswith('[') and ']' in note %}
+                        {% set timestamp = note.split(']')[0] + ']' %}
+                        {% set note_content = note.split(']', 1)[1].strip() %}
+                        <div class="note-card">
+                            <div class="note-timestamp">{{ format_date_readable(timestamp) }}</div>
+                            <div class="note-content">{{ note_content }}</div>
+                        </div>
+                    {% else %}
+                        <div class="note-card">
+                            <div class="note-content">{{ note.strip() }}</div>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="patient-actions">
+        <form method="POST" action="{{ url_for('register_consultation', paciente_id=paciente.id) }}" style="display: inline;">
+            <button type="submit" class="action-button consultation-button">Registrar Consulta Hoy</button>
+        </form>
+        <a href="{{ url_for('edit_note', id=paciente.id) }}" class="action-button edit-button">Agregar Nota</a>
+        <a href="{{ url_for('patients') }}" class="action-button back-button">Volver a la Lista</a>
+    </div>
+
+    <div class="patient-meta">
+        <small>Última edición: {{ paciente.fecha_ultima_edicion.strftime('%d/%m/%Y %H:%M') if paciente.fecha_ultima_edicion else 'No disponible' }}</small>
+    </div>
+</div>

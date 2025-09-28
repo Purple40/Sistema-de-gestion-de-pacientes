@@ -1,0 +1,121 @@
+/* Reset rápido */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #d9f2e6, #a3d9b1);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor login */
+.login-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Caja central del login (igual a los cards) */
+.login-box {
+    background-color: #ffffff;
+    padding: 50px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    width: 420px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+/* Logo */
+.login-box img {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+/* Título */
+.login-box h2 {
+    color: #2E7D32;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #2E7D32;
+}
+
+/* Botón */
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #2E7D32;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.login-box button:hover {
+    background-color: #27632a;
+    transform: translateY(-2px);
+}
+
+/* Flash messages */
+.flash-messages {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.flash {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.flash.success { background-color: #4CAF50; color: #fff; }
+.flash.danger { background-color: #f44336; color: #fff; }
+.flash.warning { background-color: #FFEB3B; color: #333; }
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .login-box {
+        padding: 25px 20px;
+        max-width: 95%;
+    }
+    .login-box img {
+        width: 100px;
+    }
+}

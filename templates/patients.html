@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Pacientes - SUAD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Navigation DENTRO del main-container -->
+        <div class="header-nav-card">
+            <div class="header-nav-container">
+                <a href="{{ url_for('index') }}" class="header-nav-button">🏠 Inicio</a>
+                <a href="{{ url_for('patients') }}" class="header-nav-button active">👥 Pacientes</a>
+                <a href="{{ url_for('add_patient') }}" class="header-nav-button">➕ Agregar</a>
+                <a href="{{ url_for('vademecum') }}" class="header-nav-button">📚 Vademécum</a>
+                <a href="{{ url_for('checkin') }}" class="header-nav-button">📋 Check-in</a>
+                <a href="{{ url_for('imc_calculator') }}" class="header-nav-button">⚖️ IMC</a>
+                <a href="{{ url_for('logout') }}" class="header-nav-button logout">🚪 Salir</a>
+            </div>
+        </div>
+
+        <h1>Centro Médico SUAD</h1>
+        <p class="subtitle">Lista de Pacientes</p>
+
+        <!-- Card de búsqueda -->
+        <div class="search-card">
+            <h2>Buscar Pacientes</h2>
+            <form method="GET" class="search-form">
+                <div class="search-input-group">
+                    <input type="text" name="search" value="{{ search }}" placeholder="Buscar por nombre, apellido o RUT" class="search-input">
+                    <button type="submit" class="search-button">Buscar</button>
+                </div>
+            </form>
+        </div>
+
+        {% if pacientes %}
+        <div class="patients-main-container">
+            <!-- IZQUIERDA: Cards de pacientes -->
+            <div class="patients-list">
+                <h3 class="list-title">Pacientes Encontrados ({{ pacientes|length }})</h3>
+                <div class="patients-cards-wrapper">
+                    {% for p in pacientes %}
+                        <div class="patient-card-new" data-id="{{ p.id }}">
+                            <div class="patient-info-new">
+                                <div class="patient-name">{{ p.nombre }} {{ p.apellido }}</div>
+                                <div class="patient-rut">RUT: {{ format_rut(p.rut) }}</div>
+                            </div>
+                            <button class="expand-button">+</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- DERECHA: Panel de detalle -->
+            <div class="patient-detail-panel" id="patient-detail">
+                <div class="detail-placeholder">
+                    <h3>Información del Paciente</h3>
+                    <p>Seleccione un paciente de la lista para ver su información completa</p>
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <div class="no-patients-card">
+                <h3>No se encontraron pacientes</h3>
+                <p>{% if search %}No hay pacientes que coincidan con "{{ search }}"{% else %}No hay pacientes registrados en el sistema{% endif %}</p>
+                <a href="/add" class="add-patient-button">Agregar Primer Paciente</a>
+            </div>
+        {% endif %}
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const searchInput = document.querySelector('.search-input');
+    const searchButton = document.querySelector('.search-button');
+    let searchTimeout;
+
+    function performSearch(query) {
+        const url = new URL(window.location);
+        url.searchParams.set('search', query);
+        
+        fetch(url.toString())
+            .then(response => response.text())
+            .then(html => {
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = html;
+                
+                const newPatientsList = tempDiv.querySelector('.patients-list');
+                const newMainContainer = tempDiv.querySelector('.patients-main-container');
+                const noPatients = tempDiv.querySelector('.no-patients-card');
+                
+                if (newMainContainer) {
+                    const currentMainContainer = document.querySelector('.patients-main-container');
+                    currentMainContainer.replaceWith(newMainContainer);
+                    initializePatientCards();
+                } else if (noPatients) {
+                    const currentMainContainer = document.querySelector('.patients-main-container');
+                    if (currentMainContainer) {
+                        currentMainContainer.replaceWith(noPatients);
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error en búsqueda:', error);
+            });
+    }
+
+    function initializePatientCards() {
+        const cards = document.querySelectorAll('.patient-card-new');
+        const detailPanel = document.getElementById('patient-detail');
+
+        cards.forEach(card => {
+            const expandButton = card.querySelector('.expand-button');
+            if (expandButton) {
+                expandButton.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id');
+
+                    detailPanel.innerHTML = '<div class="loading">Cargando información del paciente...</div>';
+
+                    fetch(`/patient/${id}`)
+                        .then(res => res.text())
+                        .then(html => {
+                            detailPanel.innerHTML = html;
+                        })
+                        .catch(error => {
+                            detailPanel.innerHTML = '<div class="error">Error al cargar la información del paciente</div>';
+                        });
+
+                    cards.forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                });
+            }
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const query = this.value.trim();
+            
+            searchTimeout = setTimeout(() => {
+                performSearch(query);
+            }, 300);
+        });
+
+        if (searchButton) {
+            searchButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                clearTimeout(searchTimeout);
+                performSearch(searchInput.value.trim());
+            });
+        }
+    }
+
+    initializePatientCards();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in de Pacientes - SUAD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='suad_logo.png') }}" type="image/png">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="{{ url_for('static', filename='suad_logo.png') }}" alt="SUAD Logo" class="logo">
+                <span>SUAD</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}">Inicio</a></li>
+                <li><a href="{{ url_for('patients') }}">Pacientes</a></li>
+                <li><a href="{{ url_for('add_patient') }}">Agregar Paciente</a></li>
+                <li><a href="{{ url_for('vademecum') }}">Vademécum</a></li>
+                <li><a href="{{ url_for('checkin') }}" class="active">Check-in</a></li>
+                <li><a href="{{ url_for('logout') }}">Cerrar Sesión</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Check-in de Pacientes</h1>
+            <p>Registra la llegada de pacientes al centro médico</p>
+        </div>
+
+        <div class="patients-grid">
+            {% for paciente in pacientes %}
+            <div class="patient-card">
+                <div class="patient-info">
+                    <h3>{{ paciente.nombre }} {{ paciente.apellido }}</h3>
+                    <p><strong>RUT:</strong> {{ format_rut(paciente.rut) }}</p>
+                    <p><strong>Teléfono:</strong> {{ paciente.telefono or 'No especificado' }}</p>
+                    <p><strong>Previsión:</strong> {{ paciente.prevision or 'No especificada' }}</p>
+                </div>
+                <div class="patient-actions">
+                    <form method="POST" action="{{ url_for('register_arrival', paciente_id=paciente.id) }}">
+                        <button type="submit" class="btn btn-success">Registrar Llegada</button>
+                    </form>
+                    <a href="{{ url_for('view_patient', paciente_id=paciente.id) }}" class="btn btn-secondary">Ver Detalles</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if not pacientes %}
+        <div class="no-patients">
+            <p>No hay pacientes registrados en el sistema.</p>
+            <a href="{{ url_for('add_patient') }}" class="btn btn-primary">Agregar Primer Paciente</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Búsqueda en tiempo real (opcional, se puede implementar después)
+        // Por ahora, sin búsqueda para simplicidad
+    </script>
+</body>
+</html>

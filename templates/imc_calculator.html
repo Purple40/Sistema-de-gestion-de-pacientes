@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC - SUAD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Calculadora de Índice de Masa Corporal</h1>
+        <p class="subtitle">Herramienta profesional para evaluación nutricional</p>
+
+        <!-- Grid en forma de T -->
+        <div class="imc-t-grid">
+            <!-- Fila superior: 3 cards -->
+            <div class="imc-top-row">
+                <!-- Card 1: Calculadora -->
+                <div class="card funcionalidad">
+                    <h2>Calculadora IMC</h2>
+                    <form id="imc-form">
+                        <div class="form-group">
+                            <label for="peso" class="form-label">Peso (kg):</label>
+                            <input type="number" id="peso" class="form-input" step="0.1" min="1" max="300" required placeholder="Ej: 75.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="altura" class="form-label">Altura (cm):</label>
+                            <input type="number" id="altura" class="form-input" min="50" max="250" required placeholder="Ej: 175">
+                        </div>
+                        <div class="imc-buttons">
+                            <button type="submit" class="func-button">Calcular IMC</button>
+                            <button type="button" class="func-button secondary" onclick="limpiarFormulario()">Limpiar</button>
+                        </div>
+                    </form>
+
+                    <!-- Resultado -->
+                    <div id="resultado" class="imc-resultado" style="display: none;">
+                        <div class="imc-value" id="imc-valor"></div>
+                        <div class="imc-category" id="imc-categoria"></div>
+                        <div class="imc-info" id="imc-info"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Tabla de Referencia -->
+                <div class="card stats">
+                    <h2>Clasificación OMS</h2>
+                    <div class="reference-table-container">
+                        <table class="reference-table">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>IMC</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Bajo peso</strong></td>
+                                    <td>&lt; 18.5</td>
+                                    <td>🔵 Riesgo bajo</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Normal</strong></td>
+                                    <td>18.5 - 24.9</td>
+                                    <td>🟢 Saludable</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sobrepeso</strong></td>
+                                    <td>25.0 - 29.9</td>
+                                    <td>🟡 Precaución</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Obesidad I</strong></td>
+                                    <td>30.0 - 34.9</td>
+                                    <td>🟠 Riesgo moderado</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Obesidad II</strong></td>
+                                    <td>35.0 - 39.9</td>
+                                    <td>🔴 Riesgo alto</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Obesidad III</strong></td>
+                                    <td>≥ 40.0</td>
+                                    <td>⚫ Riesgo muy alto</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Card 3: Gráfico visual -->
+                <div class="card future">
+                    <h2>Escala Visual IMC</h2>
+                    <div class="imc-scale">
+                        <div class="scale-bar">
+                            <div class="scale-segment bajo-peso" style="width: 18.5%">
+                                <span>Bajo</span>
+                            </div>
+                            <div class="scale-segment normal" style="width: 6.4%">
+                                <span>Normal</span>
+                            </div>
+                            <div class="scale-segment sobrepeso" style="width: 5%">
+                                <span>Sobrepeso</span>
+                            </div>
+                            <div class="scale-segment obesidad-i" style="width: 5%">
+                                <span>Obesidad I</span>
+                            </div>
+                            <div class="scale-segment obesidad-ii" style="width: 5%">
+                                <span>Obesidad II</span>
+                            </div>
+                            <div class="scale-segment obesidad-iii" style="width: 60.1%">
+                                <span>Obesidad III</span>
+                            </div>
+                        </div>
+                        <div class="scale-numbers">
+                            <span>0</span>
+                            <span>18.5</span>
+                            <span>25</span>
+                            <span>30</span>
+                            <span>35</span>
+                            <span>40</span>
+                            <span>60+</span>
+                        </div>
+                    </div>
+                    <p class="scale-note">Representación visual de los rangos de IMC</p>
+                </div>
+            </div>
+
+            <!-- Fila inferior: 1 card centrada (forma la T) -->
+            <div class="imc-bottom-row">
+                <!-- Card 4: Navegación (centrada) -->
+                <div class="card navigation-center">
+                    <h2>Navegación Rápida</h2>
+                    <div class="nav-buttons-grid">
+                        <a href="{{ url_for('index') }}" class="nav-button-large">🏠 Inicio</a>
+                        <a href="{{ url_for('patients') }}" class="nav-button-large">👥 Pacientes</a>
+                        <a href="{{ url_for('add_patient') }}" class="nav-button-large">➕ Agregar</a>
+                        <a href="{{ url_for('vademecum') }}" class="nav-button-large">📚 Vademécum</a>
+                        <a href="{{ url_for('checkin') }}" class="nav-button-large">📋 Check-in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <script>
+        document.getElementById('imc-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calcularIMC();
+        });
+
+        function calcularIMC() {
+            const peso = parseFloat(document.getElementById('peso').value);
+            const alturaCm = parseFloat(document.getElementById('altura').value);
+            const alturaM = alturaCm / 100;
+
+            if (peso > 0 && alturaM > 0) {
+                const imc = (peso / (alturaM * alturaM)).toFixed(2);
+                let categoria = '';
+                let claseCss = '';
+                let info = '';
+
+                if (imc < 18.5) {
+                    categoria = 'Bajo peso';
+                    claseCss = 'category-bajo';
+                    info = 'Valoración nutricional recomendada';
+                } else if (imc < 25) {
+                    categoria = 'Peso normal';
+                    claseCss = 'category-normal';
+                    info = 'Estado saludable - Mantener';
+                } else if (imc < 30) {
+                    categoria = 'Sobrepeso';
+                    claseCss = 'category-sobrepeso';
+                    info = 'Control de peso recomendado';
+                } else if (imc < 35) {
+                    categoria = 'Obesidad Grado I';
+                    claseCss = 'category-obesidad-i';
+                    info = 'Tratamiento médico supervisado';
+                } else if (imc < 40) {
+                    categoria = 'Obesidad Grado II';
+                    claseCss = 'category-obesidad-ii';
+                    info = 'Tratamiento intensivo necesario';
+                } else {
+                    categoria = 'Obesidad Grado III';
+                    claseCss = 'category-obesidad-iii';
+                    info = 'Intervención médica urgente';
+                }
+
+                // Mostrar resultados
+                const resultadoDiv = document.getElementById('resultado');
+                resultadoDiv.style.display = 'block';
+                
+                document.getElementById('imc-valor').textContent = `IMC: ${imc}`;
+                const categoriaDiv = document.getElementById('imc-categoria');
+                categoriaDiv.textContent = categoria;
+                categoriaDiv.className = 'imc-category ' + claseCss;
+                document.getElementById('imc-info').textContent = info;
+
+                // Guardar en localStorage
+                localStorage.setItem('ultimoPeso', peso);
+                localStorage.setItem('ultimaAltura', alturaCm);
+
+            } else {
+                alert('Por favor, ingresa valores válidos para peso y altura.');
+            }
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('imc-form').reset();
+            document.getElementById('resultado').style.display = 'none';
+        }
+
+        // Cargar últimos valores al iniciar
+        window.addEventListener('load', function() {
+            const pesoGuardado = localStorage.getItem('ultimoPeso');
+            const alturaGuardada = localStorage.getItem('ultimaAltura');
+            
+            if (pesoGuardado) document.getElementById('peso').value = pesoGuardado;
+            if (alturaGuardada) document.getElementById('altura').value = alturaGuardada;
+        });
+    </script>
+</body>
+</html>

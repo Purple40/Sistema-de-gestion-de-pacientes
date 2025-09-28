@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vademécum Médico - SUAD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Centro Médico SUAD</h1>
+        <p class="subtitle">Vademécum Médico</p>
+
+        <!-- Navegación -->
+        <div class="patients-nav">
+            <a href="/" class="nav-button">Inicio</a>
+            <a href="/patients" class="nav-button">Ver Pacientes</a>
+            <a href="/add" class="nav-button">Agregar Paciente</a>
+        </div>
+
+        <!-- Búsqueda en vademécum -->
+        <div class="search-card">
+            <h2>Buscar en Vademécum</h2>
+            <div class="search-input-group">
+                <input type="text" id="vademecum-search" placeholder="Buscar remedios, enfermedades, síntomas..." class="search-input">
+                <button onclick="searchVademecum()" class="search-button">Buscar</button>
+            </div>
+        </div>
+
+        <!-- Contenido del Vademécum -->
+        <div class="vademecum-content">
+
+            <!-- Remedios Comunes -->
+            <div class="vademecum-section">
+                <h2 class="section-title">💊 Remedios Comunes</h2>
+
+                <div class="remedios-grid">
+                    <div class="remedio-card">
+                        <h3>Paracetamol</h3>
+                        <p><strong>Dosis adultos:</strong> 500-1000mg cada 4-6 horas (máx 4000mg/día)</p>
+                        <p><strong>Indicaciones:</strong> Fiebre, dolor leve-moderado</p>
+                        <p><strong>Contraindicaciones:</strong> Insuficiencia hepática grave</p>
+                        <p><strong>Efectos adversos:</strong> Náuseas, rash cutáneo</p>
+                    </div>
+
+                    <div class="remedio-card">
+                        <h3>Ibuprofeno</h3>
+                        <p><strong>Dosis adultos:</strong> 200-400mg cada 6-8 horas (máx 1200mg/día)</p>
+                        <p><strong>Indicaciones:</strong> Inflamación, dolor, fiebre</p>
+                        <p><strong>Contraindicaciones:</strong> Úlcera péptica, insuficiencia renal</p>
+                        <p><strong>Efectos adversos:</strong> Dolor abdominal, sangrado GI</p>
+                    </div>
+
+                    <div class="remedio-card">
+                        <h3>Amoxicilina</h3>
+                        <p><strong>Dosis adultos:</strong> 500mg cada 8 horas por 7-10 días</p>
+                        <p><strong>Indicaciones:</strong> Infecciones bacterianas (otitis, faringitis)</p>
+                        <p><strong>Contraindicaciones:</strong> Alergia a penicilina</p>
+                        <p><strong>Efectos adversos:</strong> Diarrea, rash alérgico</p>
+                    </div>
+
+                    <div class="remedio-card">
+                        <h3>Omeprazol</h3>
+                        <p><strong>Dosis adultos:</strong> 20mg una vez al día</p>
+                        <p><strong>Indicaciones:</strong> Reflujo gastroesofágico, úlcera péptica</p>
+                        <p><strong>Contraindicaciones:</strong> Hipersensibilidad</p>
+                        <p><strong>Efectos adversos:</strong> Dolor de cabeza, diarrea</p>
+                    </div>
+
+                    <div class="remedio-card">
+                        <h3>Dexametasona</h3>
+                        <p><strong>Dosis adultos:</strong> 0.5-2mg cada 6-12 horas</p>
+                        <p><strong>Indicaciones:</strong> Inflamación aguda, alergias graves</p>
+                        <p><strong>Contraindicaciones:</strong> Infecciones no controladas</p>
+                        <p><strong>Efectos adversos:</strong> Retención de líquidos, hiperglucemia</p>
+                    </div>
+
+                    <div class="remedio-card">
+                        <h3>Salbutamol</h3>
+                        <p><strong>Dosis adultos:</strong> 100-200mcg cada 4-6 horas (inhalador)</p>
+                        <p><strong>Indicaciones:</strong> Asma, broncoespasmo</p>
+                        <p><strong>Contraindicaciones:</strong> Taquicardia</p>
+                        <p><strong>Efectos adversos:</strong> Temblor, taquicardia</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enfermedades Comunes -->
+            <div class="vademecum-section">
+                <h2 class="section-title">🏥 Enfermedades Comunes</h2>
+
+                <div class="enfermedades-grid">
+                    <div class="enfermedad-card">
+                        <h3>Resfriado Común</h3>
+                        <p><strong>Síntomas:</strong> Rinorrea, tos, fiebre baja, malestar general</p>
+                        <p><strong>Tratamiento:</strong> Sintomático (paracetamol, reposo, hidratación)</p>
+                        <p><strong>Duración:</strong> 7-10 días</p>
+                        <p><strong>Complicaciones:</strong> Sinusitis, otitis media</p>
+                    </div>
+
+                    <div class="enfermedad-card">
+                        <h3>Gastritis</h3>
+                        <p><strong>Síntomas:</strong> Dolor epigástrico, náuseas, pirosis</p>
+                        <p><strong>Tratamiento:</strong> Omeprazol, dieta blanda, evitar irritantes</p>
+                        <p><strong>Causas:</strong> H. pylori, AINES, estrés</p>
+                        <p><strong>Prevención:</strong> Alimentación saludable, evitar tabaco</p>
+                    </div>
+
+                    <div class="enfermedad-card">
+                        <h3>Hipertensión Arterial</h3>
+                        <p><strong>Definición:</strong> TA ≥ 140/90 mmHg</p>
+                        <p><strong>Tratamiento:</strong> Cambios de estilo de vida + medicación</p>
+                        <p><strong>Objetivo:</strong> < 130/80 mmHg</p>
+                        <p><strong>Riesgos:</strong> ACV, IAM, insuficiencia renal</p>
+                    </div>
+
+                    <div class="enfermedad-card">
+                        <h3>Diabetes Tipo 2</h3>
+                        <p><strong>Síntomas:</strong> Poliuria, polidipsia, fatiga, visión borrosa</p>
+                        <p><strong>Diagnóstico:</strong> HbA1c ≥ 6.5%, glucemia ≥ 126 mg/dL</p>
+                        <p><strong>Tratamiento:</strong> Metformina, dieta, ejercicio</p>
+                        <p><strong>Control:</strong> HbA1c < 7%</p>
+                    </div>
+
+                    <div class="enfermedad-card">
+                        <h3>Depresión</h3>
+                        <p><strong>Síntomas:</strong> Tristeza persistente, anhedonia, insomnio</p>
+                        <p><strong>Tratamiento:</strong> Psicoterapia + antidepresivos (SSRI)</p>
+                        <p><strong>Duración mínima:</strong> 6-12 meses</p>
+                        <p><strong>Apoyo:</strong> Familia, ejercicio, rutina</p>
+                    </div>
+
+                    <div class="enfermedad-card">
+                        <h3>Migraña</h3>
+                        <p><strong>Síntomas:</strong> Cefalea unilateral intensa, náuseas, fotofobia</p>
+                        <p><strong>Tratamiento agudo:</strong> Sumatriptán, paracetamol</p>
+                        <p><strong>Prevención:</strong> Propranolol, amitriptilina</p>
+                        <p><strong>Desencadenantes:</strong> Estrés, ciertos alimentos, cambios hormonales</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Valores de Referencia -->
+            <div class="vademecum-section">
+                <h2 class="section-title">📊 Valores de Referencia</h2>
+
+                <div class="referencias-grid">
+                    <div class="referencia-card">
+                        <h3>Glucemia</h3>
+                        <ul>
+                            <li><strong>Normal:</strong> 70-100 mg/dL</li>
+                            <li><strong>Prediabetes:</strong> 100-125 mg/dL</li>
+                            <li><strong>Diabetes:</strong> ≥ 126 mg/dL</li>
+                        </ul>
+                    </div>
+
+                    <div class="referencia-card">
+                        <h3>Colesterol Total</h3>
+                        <ul>
+                            <li><strong>Deseable:</strong> < 200 mg/dL</li>
+                            <li><strong>Límite:</strong> 200-239 mg/dL</li>
+                            <li><strong>Alto:</strong> ≥ 240 mg/dL</li>
+                        </ul>
+                    </div>
+
+                    <div class="referencia-card">
+                        <h3>Presión Arterial</h3>
+                        <ul>
+                            <li><strong>Normal:</strong> < 120/80 mmHg</li>
+                            <li><strong>Normal-alta:</strong> 120-129/< 80 mmHg</li>
+                            <li><strong>HTA grado 1:</strong> 130-139/80-89 mmHg</li>
+                        </ul>
+                    </div>
+
+                    <div class="referencia-card">
+                        <h3>IMC (Índice de Masa Corporal)</h3>
+                        <ul>
+                            <li><strong>Bajo peso:</strong> < 18.5</li>
+                            <li><strong>Normal:</strong> 18.5-24.9</li>
+                            <li><strong>Sobrepeso:</strong> 25-29.9</li>
+                            <li><strong>Obesidad:</strong> ≥ 30</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Síntomas y Diagnóstico -->
+            <div class="vademecum-section">
+                <h2 class="section-title">🔍 Síntomas y Diagnóstico Diferencial</h2>
+
+                <div class="sintomas-grid">
+                    <div class="sintoma-card">
+                        <h3>Dolor Torácico</h3>
+                        <p><strong>Cardíaco:</strong> Opresivo, irradiado a brazo izquierdo, sudoración</p>
+                        <p><strong>Pulmonar:</strong> Punzante, aumenta con respiración profunda</p>
+                        <p><strong>Musculoesquelético:</strong> Localizado, aumenta con movimiento</p>
+                        <p><strong>🚨 Urgente:</strong> Sospechar IAM si dolor > 20 min + factores de riesgo</p>
+                    </div>
+
+                    <div class="sintoma-card">
+                        <h3>Dolor Abdominal</h3>
+                        <p><strong>Epigástrico:</strong> Gastritis, úlcera, pancreatitis</p>
+                        <p><strong>Hipocondrio derecho:</strong> Colecistitis, hepatitis</p>
+                        <p><strong>Fosa ilíaca derecha:</strong> Apendicitis</p>
+                        <p><strong>Hipogastrio:</strong> Cistitis, PID, embarazo ectópico</p>
+                    </div>
+
+                    <div class="sintoma-card">
+                        <h3>Cefalea</h3>
+                        <p><strong>Tensional:</strong> Bilateral, opresiva, no pulsátil</p>
+                        <p><strong>Migraña:</strong> Unilateral, pulsátil, con aura</p>
+                        <p><strong>En racimos:</strong> Retroorbitario, unilateral, paroxística</p>
+                        <p><strong>🚨 Urgente:</strong> Cefalea súbita intensa, con signos meníngeos</p>
+                    </div>
+
+                    <div class="sintoma-card">
+                        <h3>Disnea</h3>
+                        <p><strong>Cardíaca:</strong> Ortopnea, disnea paroxística nocturna</p>
+                        <p><strong>Pulmonar:</strong> Disnea de esfuerzo, tos productiva</p>
+                        <p><strong>Anémica:</strong> Disnea de esfuerzo, fatiga</p>
+                        <p><strong>Ansiedad:</strong> Hiperventilación, parestesias</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <script>
+    function searchVademecum() {
+        const searchTerm = document.getElementById('vademecum-search').value.toLowerCase();
+        const cards = document.querySelectorAll('.remedio-card, .enfermedad-card, .referencia-card, .sintoma-card');
+
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (text.includes(searchTerm) || searchTerm === '') {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Búsqueda en tiempo real
+    document.getElementById('vademecum-search').addEventListener('input', searchVademecum);
+    </script>
+</body>
+</html>

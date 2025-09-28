@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pacientes - SUAD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Centro Médico SUAD</h1>
+        <p class="subtitle">Sistema de Gestión de Pacientes</p>
+
+        <!-- Grid principal con las 3 cards -->
+        <div class="grid-container">
+            <!-- Card 1: Funcionalidades -->
+            <div class="card funcionalidad">
+                <h2>Funcionalidades</h2>
+                <a href="/add" class="func-button">➕Agregar Paciente</a>
+                <a href="/patients" class="func-button">👥Ver Pacientes</a>
+                <a href="/vademecum" class="func-button">📚Vademécum Médico</a>
+                <a href="/imc_calculator" class="func-button">📋Calculadora IMC</a>
+                <a href="/logout" class="func-button">➜]Cerrar Sesión</a>
+                <!-- Agrega más enlaces aquí si tienes más funcionalidades -->
+            </div>
+
+            <!-- Card 2: Recuento de pacientes (combinado: hoy y total) -->
+            <div class="card stats">
+                <h2>Estadísticas de Pacientes</h2>
+                <div class="stats-content">
+                    <div class="stat-item">
+                        <span class="stat-label">Pacientes Agregados Hoy:</span>
+                        <span class="stat-value">{{ pacientes_hoy or 0 }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pacientes Atendidos Hoy:</span>
+                        <span class="stat-value">{{ pacientes_atendidos_hoy or 0 }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total de Pacientes:</span>
+                        <span class="stat-value">{{ total_pacientes or 0 }}</span>
+                    </div>
+                </div>
+                <p class="stats-note">Datos actualizados en tiempo real</p>
+            </div>
+
+            <!-- Card 3: Placeholder para futuros usos -->
+            <div class="card future">
+                <h2>Próximas Funcionalidades</h2>
+                <div class="future-content">
+                    <p>Espacio reservado para futuras características.</p>
+                    <p>(Ej: Reportes, Alertas, Gráficos)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>

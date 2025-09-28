@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Notas - {{ paciente.nombre }} {{ paciente.apellido }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <h1>Centro Médico SUAD</h1>
+        <p class="subtitle">Editar Notas Médicas</p>
+
+        <!-- Navegación -->
+        <div class="patients-nav">
+            <a href="/patients" class="nav-button">Ver Pacientes</a>
+            <a href="/patient/{{ paciente.id }}" class="nav-button">Ver Detalles</a>
+        </div>
+
+        <!-- Información del Paciente -->
+        <div class="patient-info-card">
+            <h3 class="patient-name-header">{{ paciente.nombre }} {{ paciente.apellido }}</h3>
+            <div class="patient-basic-info">
+                <div class="info-item">
+                    <span class="info-label">RUT:</span>
+                    <span class="info-value">{{ format_rut(paciente.rut) }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Edad:</span>
+                    <span class="info-value">{{ paciente.fecha_nacimiento | calculate_age if paciente.fecha_nacimiento else 'No especificada' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial de Notas -->
+        <div class="notes-history-card">
+            <h3 class="section-title">Historial de Notas Médicas</h3>
+            {% if paciente.notas %}
+                <div class="notes-history-container">
+                    {% set notes_list = paciente.notas.split('\n') %}
+                    {% for note in notes_list %}
+                        {% if note.strip() %}
+                            {% if note.startswith('[') and ']' in note %}
+                                {% set timestamp = note.split(']')[0] + ']' %}
+                                {% set note_content = note.split(']', 1)[1].strip() %}
+                                <div class="note-card">
+                                    <div class="note-timestamp">{{ format_date_readable(timestamp) }}</div>
+                                    <div class="note-content">{{ note_content }}</div>
+                                </div>
+                            {% else %}
+                                <div class="note-card">
+                                    <div class="note-content">{{ note.strip() }}</div>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-notes-message">
+                    <p>No hay notas médicas registradas para este paciente.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Agregar Nueva Nota -->
+        <div class="add-note-card">
+            <h3 class="section-title">Agregar Nueva Nota</h3>
+            <form method="POST" class="add-note-form">
+                <div class="form-group">
+                    <label for="nueva_nota" class="form-label">Nueva Nota Médica</label>
+                    <textarea id="nueva_nota" name="nueva_nota" class="form-textarea" rows="6" placeholder="Ingrese la nueva nota médica..." required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-button">Agregar Nota</button>
+                    <a href="/patients" class="cancel-button">Volver a Lista</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>
